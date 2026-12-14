@@ -45,9 +45,12 @@ if foto:
     warna, saran = GAYA[kategori]
     with kanan:
         if p.max() < 0.7:
-            st.warning(f"Belum yakin (mungkin {jenis}). Coba foto lebih dekat dengan latar polos.")
+            st.warning(f"Belum yakin (mungkin {jenis}). Coba foto lebih dekat.")
         else:
-            st.markdown(f"""<div style="border-left:8px solid {warna};
-            background:{warna}22;padding:16px;border-radius:12px">
-            <h3 style="margin:0">{jenis}</h3>
-            <p>Kategori: <b>{kategori}</b></p><p style="margin:0">{saran}</p>
+            gaya = f"border-left:8px solid {warna};background:{warna}22;"
+            gaya += "padding:16px;border-radius:12px"
+            isi = f"<h3>{jenis}</h3><p>Kategori: <b>{kategori}</b></p><p>{saran}</p>"
+            st.markdown(f'<div style="{gaya}">{isi}</div>', unsafe_allow_html=True)
+            st.progress(float(p.max()), text=f"Keyakinan {p.max():.0%}")
+
+st.caption("Hasil bisa keliru. Periksa kembali, terutama untuk baterai.")
