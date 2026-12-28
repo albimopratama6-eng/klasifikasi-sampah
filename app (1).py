@@ -1,6 +1,3 @@
-import runpy
-runpy.run_path("app.py", run_name="__main__")
-
 import numpy as np
 import streamlit as st
 import tensorflow as tf
